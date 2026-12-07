@@ -1,4 +1,9 @@
 /* Lenis Smooth Scroll Base */
+html,
+body {
+  overflow-x: clip;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -103,8 +108,10 @@ html.dark #site-header.header-scrolled .floating-nav-pill {
   animation: marqueeScroll 26s linear infinite;
 }
 
-.marquee-container:hover .marquee-track.css-marquee {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .marquee-container:hover .marquee-track.css-marquee {
+    animation-play-state: paused;
+  }
 }
 
 /* Subtle Hero Ambient Glow */
@@ -194,7 +201,7 @@ html.dark #site-header.header-scrolled .floating-nav-pill {
 .lanyard-card-shell {
   transform-origin: 50% 22px;
   transform-style: preserve-3d;
-  touch-action: none;
+  touch-action: pan-y;
   will-change: transform;
 }
 
@@ -250,8 +257,10 @@ html.dark .lanyard-holo-chip {
   );
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
 }
 
 /* Project image gentle zoom on card hover */
@@ -263,8 +272,10 @@ html.dark .lanyard-holo-chip {
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-card:hover img {
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover img {
+    transform: scale(1.04);
+  }
 }
 
 /* Clean Print Stylesheet for ATS CV Export */
