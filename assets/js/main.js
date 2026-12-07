@@ -75,7 +75,7 @@
     // Repeat enough times per half so even 4-5 logos fill ultrawide screens seamlessly
     const repeatPerGroup = Math.max(2, Math.ceil(14 / Math.max(1, data.techLogos.length)));
     const groupMarkup = `
-      <div class="marquee-group flex items-center gap-12 sm:gap-16 pr-12 sm:pr-16 shrink-0">
+      <div class="marquee-group flex items-center gap-10 sm:gap-16 pr-10 sm:pr-16 shrink-0">
         ${makeLogos().repeat(repeatPerGroup)}
       </div>`;
 
@@ -120,7 +120,7 @@
           role="tab"
           aria-selected="${isActive}"
           data-filter="${cat}"
-          class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors active:scale-[0.98] ${
+          class="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors active:scale-[0.98] ${
             isActive
               ? "bg-blue-600 text-white"
               : "bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700"
@@ -161,7 +161,8 @@
       .map(
         (proj) => `
         <article
-          class="project-card spotlight-card group rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between transition-colors hover:border-blue-600/40 dark:hover:border-blue-500/40"
+          data-project-card="${proj.id}"
+          class="project-card spotlight-card group cursor-pointer rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between transition-colors hover:border-blue-600/40 dark:hover:border-blue-500/40"
         >
           <div>
             <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -175,13 +176,13 @@
               />
             </div>
 
-            <div class="p-6 sm:p-7 space-y-3">
+            <div class="p-5 sm:p-7 space-y-2.5 sm:space-y-3">
               <div class="flex items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                 <span class="text-blue-600 dark:text-blue-400 font-semibold">${proj.category}</span>
                 <span>${proj.period}</span>
               </div>
 
-              <h3 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 ${proj.title}
               </h3>
 
@@ -191,7 +192,7 @@
             </div>
           </div>
 
-          <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between gap-4 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="px-5 sm:px-7 pb-5 sm:pb-6 pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/80">
             <div class="flex flex-wrap gap-1.5">
               ${proj.stack
                 .slice(0, 3)
@@ -205,7 +206,7 @@
             <button
               type="button"
               data-project-id="${proj.id}"
-              class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 py-1"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 -mr-1 rounded-full bg-blue-50/80 dark:bg-blue-500/10 sm:bg-transparent sm:dark:bg-transparent text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
             >
               <span>Detail</span>
               <i class="ph ph-arrow-up-right text-base" aria-hidden="true"></i>
@@ -216,8 +217,15 @@
       .join("");
 
     grid.querySelectorAll("[data-project-id]").forEach((btn) => {
-      btn.addEventListener("click", () =>
-        openProjectModal(btn.getAttribute("data-project-id")),
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openProjectModal(btn.getAttribute("data-project-id"));
+      });
+    });
+
+    grid.querySelectorAll("[data-project-card]").forEach((cardEl) => {
+      cardEl.addEventListener("click", () =>
+        openProjectModal(cardEl.getAttribute("data-project-card")),
       );
     });
 
@@ -365,16 +373,16 @@
           : "bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400";
 
         return `
-        <div class="journey-item relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center" data-side="${isLeft ? "left" : "right"}">
+        <div class="journey-item relative pl-9 sm:pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center" data-side="${isLeft ? "left" : "right"}">
           <!-- Timeline Node Dot -->
           <span
-            class="journey-node absolute left-[9px] md:left-1/2 md:-translate-x-1/2 top-7 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full border-[3px] border-slate-50 dark:border-[#090d16] ${item.current ? "bg-blue-500 ring-4 ring-blue-500/25" : "bg-blue-600 dark:bg-blue-500"} z-10"
+            class="journey-node absolute left-[5px] sm:left-[9px] md:left-1/2 md:-translate-x-1/2 top-6 sm:top-7 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full border-[3px] border-slate-50 dark:border-[#090d16] ${item.current ? "bg-blue-500 ring-4 ring-blue-500/25" : "bg-blue-600 dark:bg-blue-500"} z-10"
             aria-hidden="true"
           ></span>
 
           <!-- Milestone Card -->
           <article
-            class="journey-card spotlight-card rounded-2xl p-6 sm:p-7 bg-white dark:bg-[#0d1322] border ${item.current ? "border-blue-600/50 dark:border-blue-500/50" : "border-slate-200 dark:border-slate-800"} space-y-3.5 ${isLeft ? "md:col-start-1" : "md:col-start-2"}"
+            class="journey-card spotlight-card rounded-2xl p-5 sm:p-7 bg-white dark:bg-[#0d1322] border ${item.current ? "border-blue-600/50 dark:border-blue-500/50" : "border-slate-200 dark:border-slate-800"} space-y-3 sm:space-y-3.5 ${isLeft ? "md:col-start-1" : "md:col-start-2"}"
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold ${badgeStyle}">
@@ -416,9 +424,9 @@
     panel.innerHTML = items
       .map(
         (item) => `
-        <article class="rounded-2xl p-6 sm:p-7 bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 space-y-4">
+        <article class="rounded-2xl p-5 sm:p-7 bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 space-y-3.5 sm:space-y-4">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">${item.title}</h3>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${item.title}</h3>
             <span class="text-xs font-mono text-blue-600 dark:text-blue-400 font-semibold whitespace-nowrap">${item.period}</span>
           </div>
           <p class="text-sm font-medium text-slate-500 dark:text-slate-400">${item.org}</p>
@@ -447,8 +455,8 @@
           const active = b === btn;
           b.setAttribute("aria-selected", String(active));
           b.className = active
-            ? "exp-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm transition-colors"
-            : "exp-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors";
+            ? "exp-tab-btn min-h-[44px] inline-flex items-center justify-center text-center px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold leading-tight sm:whitespace-nowrap bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm transition-colors"
+            : "exp-tab-btn min-h-[44px] inline-flex items-center justify-center text-center px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold leading-tight sm:whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors";
         });
         renderExperienceTab(target);
         if (!disableMotion && window.gsap) {
@@ -493,9 +501,9 @@
             .map(
               (edu) => `
               <div>
-                <div class="flex justify-between font-semibold text-slate-900">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 font-semibold text-slate-900">
                   <span>${edu.title} - ${edu.org}</span>
-                  <span class="text-xs font-mono text-slate-600">${edu.period}</span>
+                  <span class="text-xs font-mono text-slate-600 shrink-0">${edu.period}</span>
                 </div>
                 <ul class="list-disc pl-5 text-slate-700 text-xs mt-1 space-y-0.5">
                   ${edu.points.map((pt) => `<li>${pt}</li>`).join("")}
@@ -514,9 +522,9 @@
             .map(
               (proj) => `
               <div>
-                <div class="flex justify-between font-semibold text-slate-900">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 font-semibold text-slate-900">
                   <span>${proj.title} (${proj.role})</span>
-                  <span class="text-xs font-mono text-slate-600">${proj.period}</span>
+                  <span class="text-xs font-mono text-slate-600 shrink-0">${proj.period}</span>
                 </div>
                 <p class="text-xs text-slate-700 mt-0.5">${proj.summary} Stack: ${proj.stack.join(", ")}.</p>
               </div>`,
@@ -533,9 +541,9 @@
             .map(
               (exp) => `
               <div>
-                <div class="flex justify-between font-semibold text-slate-900">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 font-semibold text-slate-900">
                   <span>${exp.title} - ${exp.org}</span>
-                  <span class="text-xs font-mono text-slate-600">${exp.period}</span>
+                  <span class="text-xs font-mono text-slate-600 shrink-0">${exp.period}</span>
                 </div>
                 <ul class="list-disc pl-5 text-slate-700 text-xs mt-1 space-y-0.5">
                   ${exp.points.map((pt) => `<li>${pt}</li>`).join("")}
@@ -598,7 +606,7 @@
           href="${s.url}"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
         >
           <i class="ph ${s.icon} text-lg" aria-hidden="true"></i>
           <span>${s.label}</span>
@@ -607,98 +615,88 @@
       .join("");
   }
 
-  let isMobilePillOpen = false;
+  let isMobileMenuOpen = false;
 
   function openMobileMenu() {
-    const wrap = document.getElementById("mobile-pill-wrap");
-    const bar = document.getElementById("mobile-pill-bar");
-    const content = document.getElementById("mobile-pill-content");
+    const panel = document.getElementById("mobile-menu-panel");
     const btn = document.getElementById("mobile-menu-btn");
     const icon = document.getElementById("mobile-menu-icon");
-    if (!wrap || !bar || !content || isMobilePillOpen) return;
+    if (!panel || isMobileMenuOpen) return;
 
-    isMobilePillOpen = true;
+    isMobileMenuOpen = true;
     btn?.setAttribute("aria-expanded", "true");
     btn?.setAttribute("aria-label", "Tutup menu navigasi");
     icon?.classList.replace("ph-list", "ph-x");
 
-    content.classList.remove("hidden");
-    content.classList.add("flex");
-    content.setAttribute("aria-hidden", "false");
-
-    const targetWidth = wrap.clientWidth;
+    panel.classList.remove("hidden");
+    panel.classList.add("flex");
+    panel.setAttribute("aria-hidden", "false");
 
     if (window.gsap) {
-      gsap.killTweensOf([bar, content, ".mobile-pill-item"]);
+      gsap.killTweensOf([panel, icon, "#mobile-menu-panel .mobile-pill-item"]);
       gsap.to(icon, { rotation: 90, duration: 0.25, ease: "power2.out" });
       gsap.fromTo(
-        bar,
-        { width: bar.offsetWidth || 48, height: 48 },
-        {
-          width: targetWidth,
-          height: 56,
-          duration: 0.52,
-          ease: "expo.out",
-          onComplete: () => {
-            if (isMobilePillOpen) bar.style.width = "100%";
-          },
-        },
-      );
-      gsap.to(content, { opacity: 1, duration: 0.3, delay: 0.12 });
-      gsap.fromTo(
-        content.querySelectorAll(".mobile-pill-item"),
-        { opacity: 0, x: 14 },
+        panel,
+        { opacity: 0, y: -10, scale: 0.97 },
         {
           opacity: 1,
-          x: 0,
-          duration: 0.4,
-          stagger: 0.04,
-          delay: 0.12,
+          y: 0,
+          scale: 1,
+          duration: 0.3,
           ease: "power3.out",
           clearProps: "transform",
         },
       );
+      gsap.fromTo(
+        panel.querySelectorAll(".mobile-pill-item"),
+        { opacity: 0, y: -6 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          stagger: 0.035,
+          delay: 0.04,
+          ease: "power2.out",
+          clearProps: "transform",
+        },
+      );
     } else {
-      bar.style.width = "100%";
-      bar.style.height = "56px";
-      content.style.opacity = "1";
+      panel.style.opacity = "1";
     }
   }
 
   function closeMobileMenu() {
-    const bar = document.getElementById("mobile-pill-bar");
-    const content = document.getElementById("mobile-pill-content");
+    const panel = document.getElementById("mobile-menu-panel");
     const btn = document.getElementById("mobile-menu-btn");
     const icon = document.getElementById("mobile-menu-icon");
-    if (!bar || !content || !isMobilePillOpen) return;
+    if (!panel || !isMobileMenuOpen) return;
 
-    isMobilePillOpen = false;
+    isMobileMenuOpen = false;
     btn?.setAttribute("aria-expanded", "false");
     btn?.setAttribute("aria-label", "Buka menu navigasi");
-    content.setAttribute("aria-hidden", "true");
+    panel.setAttribute("aria-hidden", "true");
     icon?.classList.replace("ph-x", "ph-list");
 
     if (window.gsap) {
-      gsap.killTweensOf([bar, content, ".mobile-pill-item"]);
-      gsap.to(icon, { rotation: 0, duration: 0.25, ease: "power2.out" });
-      gsap.to(content, { opacity: 0, duration: 0.18 });
-      gsap.to(bar, {
-        width: 48,
-        height: 48,
-        duration: 0.42,
-        ease: "expo.inOut",
+      gsap.killTweensOf([panel, icon, "#mobile-menu-panel .mobile-pill-item"]);
+      gsap.to(icon, { rotation: 0, duration: 0.22, ease: "power2.out" });
+      gsap.to(panel, {
+        opacity: 0,
+        y: -8,
+        scale: 0.98,
+        duration: 0.2,
+        ease: "power2.in",
         onComplete: () => {
-          if (!isMobilePillOpen) {
-            content.classList.add("hidden");
-            content.classList.remove("flex");
+          if (!isMobileMenuOpen) {
+            panel.classList.add("hidden");
+            panel.classList.remove("flex");
+            gsap.set(panel, { clearProps: "all" });
           }
         },
       });
     } else {
-      bar.style.width = "48px";
-      bar.style.height = "48px";
-      content.classList.add("hidden");
-      content.classList.remove("flex");
+      panel.classList.add("hidden");
+      panel.classList.remove("flex");
     }
   }
 
@@ -708,7 +706,7 @@
 
     btn?.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (isMobilePillOpen) closeMobileMenu();
+      if (isMobileMenuOpen) closeMobileMenu();
       else openMobileMenu();
     });
 
@@ -717,7 +715,7 @@
     });
 
     document.addEventListener("click", (e) => {
-      if (isMobilePillOpen && wrap && !wrap.contains(e.target)) {
+      if (isMobileMenuOpen && wrap && !wrap.contains(e.target)) {
         closeMobileMenu();
       }
     });
@@ -1245,26 +1243,61 @@
       requestAnimationFrame(loop);
     }
 
-    // Pointer drag & elastic rubber-band limits
+    // Pointer drag & elastic rubber-band limits (touch-friendly: vertical swipes scroll page)
+    let pendingTouch = false;
+
     card.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".lanyard-flip-trigger")) return;
-      state.isDragging = true;
       state.pointerId = e.pointerId;
       state.startPointerX = e.clientX;
       state.startPointerY = e.clientY;
       state.startCardX = state.x;
       state.startCardY = state.y;
       state.lastPointerX = e.clientX;
-      card.setPointerCapture?.(e.pointerId);
+
+      if (e.pointerType === "touch") {
+        // Wait for axis intent before claiming drag so vertical page scroll stays native
+        pendingTouch = true;
+        state.isDragging = false;
+      } else {
+        pendingTouch = false;
+        state.isDragging = true;
+        card.setPointerCapture?.(e.pointerId);
+      }
     });
 
     window.addEventListener("pointermove", (e) => {
-      if (!state.isDragging || e.pointerId !== state.pointerId) return;
+      if (e.pointerId !== state.pointerId) return;
+
+      if (pendingTouch && !state.isDragging) {
+        const dx = Math.abs(e.clientX - state.startPointerX);
+        const dy = Math.abs(e.clientY - state.startPointerY);
+        if (dy > 6 && dy >= dx) {
+          // Vertical scroll gesture: release pointer and let browser scroll
+          pendingTouch = false;
+          state.pointerId = null;
+          return;
+        }
+        if (dx > 8 && dx > dy) {
+          pendingTouch = false;
+          state.isDragging = true;
+          state.startPointerX = e.clientX;
+          state.startPointerY = e.clientY;
+          state.startCardX = state.x;
+          state.startCardY = state.y;
+          state.lastPointerX = e.clientX;
+        } else {
+          return;
+        }
+      }
+
+      if (!state.isDragging) return;
       const rawX = state.startCardX + (e.clientX - state.startPointerX);
       const rawY = state.startCardY + (e.clientY - state.startPointerY);
 
-      // Soft rubber-band clamping so the strap feels taut at extremes
-      const nextX = clamp(rawX, -95, 95);
+      // Soft rubber-band clamping (tighter horizontal bounds on narrow mobile screens)
+      const maxDragX = window.innerWidth < 640 ? 44 : 95;
+      const nextX = clamp(rawX, -maxDragX, maxDragX);
       const nextY = clamp(rawY, -34, 76);
 
       state.vx = (nextX - state.x) * 0.65;
@@ -1278,8 +1311,12 @@
     });
 
     const endDrag = (e) => {
-      if (!state.isDragging) return;
       if (e?.pointerId !== undefined && e.pointerId !== state.pointerId) return;
+      pendingTouch = false;
+      if (!state.isDragging) {
+        state.pointerId = null;
+        return;
+      }
       state.isDragging = false;
       state.pointerId = null;
       state.targetTiltX = 0;
